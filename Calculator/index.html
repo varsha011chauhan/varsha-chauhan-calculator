@@ -1,0 +1,298 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>NovaCalc | Advanced Calculator</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+</head>
+
+<body>
+
+    <main class="app-container">
+
+        <!-- Header -->
+        <header class="header">
+
+            <div class="brand">
+                <div class="brand-icon">∑</div>
+
+                <div>
+                    <h1>NovaCalc</h1>
+                    <p>Advanced Scientific Calculator</p>
+                </div>
+            </div>
+
+            <div class="header-actions">
+
+                <button class="icon-btn"
+                        id="historyToggle"
+                        title="Calculation History">
+                    ↶
+                </button>
+
+                <button class="icon-btn"
+                        id="themeToggle"
+                        title="Change Theme">
+                    ☀
+                </button>
+
+            </div>
+
+        </header>
+
+
+        <!-- Main Calculator Layout -->
+        <section class="calculator-layout">
+
+            <!-- Calculator -->
+            <div class="calculator-card">
+
+                <!-- Display -->
+                <div class="display-section">
+
+                    <div class="display-top">
+
+                        <span class="mode-label">
+                            SCIENTIFIC MODE
+                        </span>
+
+                        <span id="status">Ready</span>
+
+                    </div>
+
+                    <div class="previous-expression"
+                         id="previousExpression">
+                    </div>
+
+                    <input
+                        type="text"
+                        id="inputBox"
+                        class="calculator-display"
+                        placeholder="0"
+                        readonly
+                        autocomplete="off"
+                    >
+
+                    <div class="display-footer">
+                        <span>DEG</span>
+                        <span>Precision Calculator</span>
+                    </div>
+
+                </div>
+
+
+                <!-- Scientific Buttons -->
+                <div class="scientific-section">
+
+                    <button class="scientific-btn"
+                            data-value="Math.sin("
+                            data-label="sin">
+                        sin
+                    </button>
+
+                    <button class="scientific-btn"
+                            data-value="Math.cos("
+                            data-label="cos">
+                        cos
+                    </button>
+
+                    <button class="scientific-btn"
+                            data-value="Math.tan("
+                            data-label="tan">
+                        tan
+                    </button>
+
+                    <button class="scientific-btn"
+                            data-value="Math.log10("
+                            data-label="log">
+                        log
+                    </button>
+
+                    <button class="scientific-btn"
+                            data-value="Math.log("
+                            data-label="ln">
+                        ln
+                    </button>
+
+                    <button class="scientific-btn"
+                            data-value="Math.sqrt("
+                            data-label="sqrt">
+                        √
+                    </button>
+
+                    <button class="scientific-btn"
+                            data-value="Math.PI"
+                            data-label="pi">
+                        π
+                    </button>
+
+                    <button class="scientific-btn"
+                            data-value="Math.E"
+                            data-label="e">
+                        e
+                    </button>
+
+                    <button class="scientific-btn"
+                            data-value="**2"
+                            data-label="square">
+                        x²
+                    </button>
+
+                    <button class="scientific-btn"
+                            data-value="**"
+                            data-label="power">
+                        xʸ
+                    </button>
+
+                    <button class="scientific-btn"
+                            data-value="("
+                            data-label="open">
+                        (
+                    </button>
+
+                    <button class="scientific-btn"
+                            data-value=")"
+                            data-label="close">
+                        )
+                    </button>
+
+                </div>
+
+
+                <!-- Main Buttons -->
+                <div class="button-grid">
+
+                    <button class="btn action-btn"
+                            data-action="clear">
+                        AC
+                    </button>
+
+                    <button class="btn action-btn"
+                            data-action="delete">
+                        DEL
+                    </button>
+
+                    <button class="btn action-btn"
+                            data-value="%">
+                        %
+                    </button>
+
+                    <button class="btn operator-btn"
+                            data-value="/">
+                        ÷
+                    </button>
+
+
+                    <button class="btn number-btn" data-value="7">7</button>
+                    <button class="btn number-btn" data-value="8">8</button>
+                    <button class="btn number-btn" data-value="9">9</button>
+
+                    <button class="btn operator-btn" data-value="*">×</button>
+
+
+                    <button class="btn number-btn" data-value="4">4</button>
+                    <button class="btn number-btn" data-value="5">5</button>
+                    <button class="btn number-btn" data-value="6">6</button>
+
+                    <button class="btn operator-btn" data-value="-">−</button>
+
+
+                    <button class="btn number-btn" data-value="1">1</button>
+                    <button class="btn number-btn" data-value="2">2</button>
+                    <button class="btn number-btn" data-value="3">3</button>
+
+                    <button class="btn operator-btn" data-value="+">+</button>
+
+
+                    <button class="btn number-btn"
+                            data-action="sign">
+                        +/−
+                    </button>
+
+                    <button class="btn number-btn" data-value="0">0</button>
+
+                    <button class="btn number-btn" data-value=".">.</button>
+
+                    <button class="btn equal-btn"
+                            data-action="calculate">
+                        =
+                    </button>
+
+                </div>
+
+
+                <!-- Footer -->
+                <div class="calculator-footer">
+
+                    <span>⌨ Keyboard Supported</span>
+
+                    <span>NovaCalc v2.0</span>
+
+                </div>
+
+            </div>
+
+
+            <!-- History Panel -->
+            <aside class="history-panel" id="historyPanel">
+
+                <div class="history-header">
+
+                    <div>
+                        <h2>History</h2>
+                        <p>Your recent calculations</p>
+                    </div>
+
+                    <button id="clearHistory"
+                            class="clear-history-btn">
+                        Clear
+                    </button>
+
+                </div>
+
+                <div id="historyList" class="history-list">
+
+                    <div class="empty-history">
+                        <span>◷</span>
+                        <p>No calculations yet</p>
+                    </div>
+
+                </div>
+
+                <div class="history-footer">
+                    All your calculations in one place.
+                </div>
+
+            </aside>
+
+        </section>
+
+
+        <!-- Bottom Information -->
+        <footer class="app-footer">
+
+            <p>
+                Designed with precision.
+                <strong>Powered by NovaCalc.</strong>
+            </p>
+
+        </footer>
+
+    </main>
+
+
+    <script src="script.js"></script>
+
+</body>
+</html>
